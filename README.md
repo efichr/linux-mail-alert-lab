@@ -45,9 +45,31 @@ Result: Successfully delivered to the primary inbox (bypassing spam filters) wit
 Future Roadmap
 [ ] Add Bash scripts for automated disk/memory and SSH login alerts (cron).
 
-[ ] Implement server hardening with UFW firewall and Fail2Ban.
+[x] Implement server hardening with UFW firewall and Fail2Ban.
 
 [ ] Expand local lab testing via WSL2 / Docker.
 
 Verification & Testing
 Outgoing mail delivery was tested via CLI (mailutils):
+
+
+## 🛡️ Server Hardening (UFW & Fail2Ban)
+
+To protect the public-facing Ubuntu 24.04 server from unauthorized access and brute-force attacks, host-based firewall rules and automated intrusion prevention were implemented.
+
+### 1. Firewall Configuration (`UFW`)
+Configured **Uncomplicated Firewall (UFW)** to deny all incoming traffic by default while explicitly allowing only required services (SSH, mail, and HTTP).
+
+```bash
+# Ensure SSH access is permitted before enabling the firewall
+sudo ufw allow OpenSSH
+
+# Set default policies
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+
+# Enable the firewall
+sudo ufw enable
+
+# Verify status and active rules
+sudo ufw status
